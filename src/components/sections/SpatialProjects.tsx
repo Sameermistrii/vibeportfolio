@@ -4,16 +4,16 @@ import { projects } from '../../data/projects';
 
 export default function SpatialProjects() {
   return (
-    <section id="projects" className="relative py-32 px-6 lg:pl-32 overflow-hidden">
+    <section id="projects" className="relative py-32 px-6 lg:pl-32 overflow-x-hidden">
       {/* 3D Perspective Grid Background */}
       <div className="perspective-grid-bg pointer-events-none opacity-40" />
       
       {/* CRT Overlay */}
       <div className="fixed inset-0 pointer-events-none z-[100] opacity-[0.03] overflow-hidden crt-overlay" />
 
-      <div className="max-w-7xl mx-auto relative z-10">
+      <div className="max-w-7xl mx-auto relative z-10 min-w-0">
         {/* Section Header */}
-        <div className="mb-20 relative">
+        <div className="mb-20 relative min-w-0">
           <motion.div 
             initial={{ opacity: 0, x: -20 }}
             whileInView={{ opacity: 1, x: 0 }}
@@ -30,7 +30,7 @@ export default function SpatialProjects() {
             initial={{ opacity: 0, y: 20 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
-            className="text-5xl md:text-7xl font-display font-black text-white uppercase tracking-tighter mb-6 glitch-text-effect relative inline-block"
+            className="w-full max-w-full font-display font-black text-white uppercase tracking-tighter mb-6 glitch-text-effect text-[clamp(1.75rem,6.5vw+0.35rem,3.35rem)] sm:text-5xl md:text-6xl lg:text-7xl leading-[0.95] break-words [overflow-wrap:anywhere]"
             data-text="SPATIAL_PROJECTS"
           >
             SPATIAL_PROJECTS

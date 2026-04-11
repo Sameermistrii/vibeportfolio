@@ -1,5 +1,6 @@
 import { useEffect, useRef, useCallback, useMemo } from 'react';
 import { gsap } from 'gsap';
+import { isAndroidWebViewProfile } from '../../lib/userAgent';
 import './TargetCursor.css';
 
 interface TargetCursorProps {
@@ -29,6 +30,7 @@ const TargetCursor = ({
 
   const isMobile = useMemo(() => {
     if (typeof window === 'undefined') return false;
+    if (isAndroidWebViewProfile()) return true;
     const hasTouchScreen = 'ontouchstart' in window || navigator.maxTouchPoints > 0;
     const isSmallScreen = window.innerWidth <= 768;
     const userAgent = navigator.userAgent || navigator.vendor || (window as any).opera;

@@ -97,21 +97,31 @@
     100% { top: 100%; opacity: 0; }
   }
 
+  /* Contain glitch layers so clip-path never widens past the heading box (avoids mobile cut-off). */
+  .glitch-text-effect {
+    position: relative;
+    display: block;
+    max-width: 100%;
+  }
+
   .glitch-text-effect::after {
     content: attr(data-text);
     position: absolute;
-    left: 2px;
+    left: 0;
+    top: 0;
+    width: 100%;
+    height: 100%;
     text-shadow: -1px 0 #ff00c1;
     background: transparent;
-    overflow: hidden;
-    clip: rect(0, 900px, 0, 0);
+    pointer-events: none;
+    clip-path: inset(0 0 100% 0);
     animation: noise-anim 2s infinite linear alternate-reverse;
   }
 
   @keyframes noise-anim {
-    0% { clip: rect(10px, 9999px, 50px, 0); }
-    20% { clip: rect(30px, 9999px, 10px, 0); }
-    100% { clip: rect(60px, 9999px, 80px, 0); }
+    0% { clip-path: inset(20% 0 45% 0); }
+    20% { clip-path: inset(55% 0 25% 0); }
+    100% { clip-path: inset(10% 0 30% 0); }
   }
 
   .crt-effect::before {
