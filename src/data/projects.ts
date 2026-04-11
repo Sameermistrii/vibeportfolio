@@ -1,3 +1,8 @@
+import desktopImg from './desktop.png';
+import unisinImg from './unisin.png';
+import slothImg from './sloth.png';
+import mindmateImg from './mindmate.png';
+
 export interface Project {
   id: number;
   title: string;
@@ -11,7 +16,7 @@ export interface Project {
  * ADDING NEW PROJECTS:
  * 1. Add a new object to the array below.
  * 2. Ensure 'id' is unique (increment from the last one).
- * 3. 'image' can be a URL or a local path (if you add images to /public).
+ * 3. 'image' must be an imported asset (import ... from './file.png') or an absolute https URL.
  * 4. 'tags' will be automatically formatted with underscores in the UI.
  */
 export const projects: Project[] = [
@@ -20,7 +25,7 @@ export const projects: Project[] = [
     title: "MacOS Desktop Portfolio",
     description: "A fully functional MacOS-style desktop environment built with React, featuring draggable windows, a dock, and system apps.",
     url: "https://mydesktop-eight.vercel.app/",
-    image: "\\src\\data\\desktop.png",
+    image: desktopImg,
     tags: ["React", "Tailwind", "Framer Motion", "Desktop UI"]
   },
   {
@@ -28,7 +33,7 @@ export const projects: Project[] = [
     title: "Unisin Music",
     description: "A high-performance music streaming platform similar to Spotify, allowing users to upload, manage, and stream tracks.",
     url: "https://www.unisin.in/",
-    image: "\\src\\data\\unisin.png",
+    image: unisinImg,
     tags: ["Next.js", "Firebase", "Web Audio API", "Streaming"]
   },
   {
@@ -36,7 +41,7 @@ export const projects: Project[] = [
     title: "Slothmind AI",
     description: "An advanced AI interface platform leveraging LLMs like Claude and ChatGPT to provide a seamless conversational experience.",
     url: "https://www.slothmind.in/",
-    image: "\\src\\data\\sloth.png",
+    image: slothImg,
     tags: ["AI", "LLM", "React", "API Integration"]
   },
   {
@@ -44,7 +49,7 @@ export const projects: Project[] = [
     title: "Mindmate",
     description: "An empathetic AI companion for mental health, providing support, reflection tools, and a safe space for emotional well-being.",
     url: "https://mindmate.org.in/",
-    image: "\\src\\data\\mindmate.png",
+    image: mindmateImg,
     tags: ["HealthTech", "AI", "UX Design", "Mental Health"]
   }
 ];

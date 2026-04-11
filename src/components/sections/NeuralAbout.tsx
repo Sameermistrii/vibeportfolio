@@ -3,6 +3,7 @@ import { Terminal, Cpu } from 'lucide-react';
 import { useState, useEffect } from 'react';
 import { aboutData } from '../../data/about';
 import TiltedCard from '../ui/tilted-card/TiltedCard';
+import profilePhoto from '../ui/pic.png';
 
 const logs = [
   "[SYSTEM] Initializing Neural Core... OK",
@@ -138,7 +139,7 @@ export default function NeuralAbout() {
               className="flex-shrink-0"
             >
               <TiltedCard
-                imageSrc="\src\components\ui\pic.png"
+                imageSrc={profilePhoto}
                 altText="SAMEER MISTRI Profile"
                 captionText="SAMEER MISTRI"
                 containerHeight="450px"
